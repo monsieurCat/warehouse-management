@@ -47,12 +47,20 @@ public class WarehouseController {
     public ResponseEntity<Warehouse> findWarehouseById(@PathVariable int id) {
         Warehouse warehouse = warehouseService.findWarehouseById(id);
 
+        if (warehouse == null) {
+          return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
         return new ResponseEntity<Warehouse>(warehouse, HttpStatus.OK);
     }
 
     @GetMapping("/warehouse/name/{warehouseName}")
     public ResponseEntity<Warehouse> findWarehouseByName(@PathVariable String warehouseName) {
         Warehouse warehouse = warehouseService.findWarehouseByName(warehouseName);
+
+        if (warehouse == null) {
+          return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
 
         return new ResponseEntity<Warehouse>(warehouse, HttpStatus.OK);
     }

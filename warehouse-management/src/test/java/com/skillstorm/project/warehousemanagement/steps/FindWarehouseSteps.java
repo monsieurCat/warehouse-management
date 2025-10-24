@@ -9,10 +9,10 @@ import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+
 import org.springframework.boot.test.web.server.LocalServerPort;
+
 import static org.hamcrest.Matchers.*;
-import static org.testng.Assert.assertNotNull;
-import static org.testng.Assert.assertTrue;
 
 public class FindWarehouseSteps {
 
@@ -64,9 +64,11 @@ public class FindWarehouseSteps {
     
     @Then("the response body should be a list of warehouses")
     public void theResponseBodyShouldBeAListOfWarehouses() {
-        response.then().body("$", hasSize(greaterThanOrEqualTo(0)));
+        response.then().body("$", hasSize(greaterThanOrEqualTo(2)));
         response.then().body("$", everyItem(hasKey("id")));
-        response.then().body("$", everyItem(hasKey("warehouseName")));
+        response.then().body("$", everyItem(hasKey("name")));
+        response.then().body("$", everyItem(hasKey("currentCapacity")));
+        response.then().body("$", everyItem(hasKey("maxCapacity")));
     }
     
     @Then("the response body should contain the warehouse with ID {int}")
@@ -76,7 +78,7 @@ public class FindWarehouseSteps {
     
     @Then("the response body should contain the warehouse named {string}")
     public void theResponseBodyShouldContainTheWarehouseNamed(String name) {
-        response.then().body("warehouseName", equalTo(name));
+        response.then().body("name", equalTo(name));
     }
 
     @Then("the response body should be empty")
